@@ -1,16 +1,28 @@
-# Retail-Performance-Operational-Analysis
+# Retail Performance & Operational Analysis
 
-Executed an end-to-end data analysis of retail transactions using Python to evaluate profitability, supply chain efficiency, and customer purchasing behavior.
+Python analysis of the public **Sample Superstore** retail dataset (order lines, 2020-2023) covering profitability, discounting, shipping time and sales trends. This is a practice dataset, not data from a real company.
 
-## Key Contributions:
+## Data preparation
+- Checked data types, missing values and date logic (no order ships before it is placed).
+- Standardised text columns (whitespace) and kept Postal Code as text.
+- Duplicate check: rows identical in every column except the row identifier are removed. Repeated Order ID + Product ID rows with different quantity, discount or sales are legitimate order lines and are kept.
 
-Operational Efficiency: Engineered temporal metrics to track fulfillment speed, identifying specific regions exceeding average shipping lead times.
+## Feature engineering
+- `Shipping Days` (Ship Date - Order Date) and `Profit Margin` (Profit / Sales).
+- Profit tiers by order-line profit (High / Medium / Loss) and a margin tier (Loss-making / Low / Healthy), both built with vectorised `np.select`.
+- `Discount Flag` built with `np.where`.
 
-Financial Modeling: Developed profit-margin logic and categorical flags to segment transactions into risk-based tiers (High Profit vs. Loss).
+## Analysis
+- Sales, profit and quantity by category, region and sub-category; average discount by sub-category.
+- Products that are frequently discounted but loss-making; high-sales, low-profit sub-categories.
+- Profit margin by discount band, and always-discounted customers compared with all other customers.
+- States with above-average shipping time, ranked by how far they are above the average.
+- Monthly sales trend, month-over-month change, same-month comparison across years, and year-over-year growth.
+- Customer-level sales, orders and average order value, and a customer profitability segmentation.
 
-Trend Forecasting: Built time-series aggregations to visualize monthly sales growth and seasonal spikes across various product segments.
+## Performance notes
+- Converting low-cardinality text columns to `category` dtype reduces memory.
+- `np.select` / `np.where` replace row-by-row `apply()`; the notebook compares both approaches.
 
-Customer Intelligence: Isolated high-value segments by analyzing multi-year purchasing patterns and discount sensitivity.
-
-Data Optimization: Improved processing performance by implementing vectorized operations and categorical data types for memory-efficient analysis.
-
+## Tools
+Python, Pandas, NumPy, Matplotlib, Google Colab.
